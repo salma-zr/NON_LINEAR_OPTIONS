@@ -1,0 +1,1075 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% ============================================================
+% PAGE GEOMETRY
+% ============================================================
+\geometry{margin=2.2cm, top=2.5cm, bottom=2.5cm}
+
+% ============================================================
+% COLORS
+% ============================================================
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{medblue}{RGB}{0,80,150}
+\definecolor{lightblue}{RGB}{220,235,252}
+\definecolor{darkred}{RGB}{153,0,0}
+\definecolor{darkgreen}{RGB}{0,100,0}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{orange}{RGB}{204,102,0}
+
+% ============================================================
+% HYPERREF
+% ============================================================
+\hypersetup{
+  colorlinks=true,
+  linkcolor=darkblue,
+  urlcolor=medblue,
+  citecolor=darkgreen
+}
+
+% ============================================================
+% TCOLORBOX ENVIRONMENTS
+% ============================================================
+\tcbuselibrary{theorems,skins,breakable}
+
+\newtcolorbox{definitionbox}[1][]{
+  colback=lightblue,
+  colframe=darkblue,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+  boxrule=0.8pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{theorembox}[1][]{
+  colback=white,
+  colframe=darkred,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+  boxrule=0.8pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{remarkbox}[1][]{
+  colback=lightgray,
+  colframe=gray,
+  fonttitle=\bfseries\itshape,
+  title={#1},
+  breakable,
+  enhanced,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{solutionbox}{
+  colback=white,
+  colframe=darkgreen,
+  fonttitle=\bfseries,
+  title={Solution},
+  breakable,
+  enhanced,
+  boxrule=0.8pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{trapbox}[1][Common Trap]{
+  colback=yellow!8,
+  colframe=orange,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+  boxrule=0.8pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+% ============================================================
+% SECTION STYLING
+% ============================================================
+\titleformat{\section}
+  {\LARGE\bfseries\color{darkblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}\titlerule]
+
+\titleformat{\subsection}
+  {\Large\bfseries\color{medblue}}
+  {\thesubsection.}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\large\bfseries\color{darkblue!80}}
+  {\thesubsubsection.}{0.5em}{}
+
+% ============================================================
+% HEADER / FOOTER
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gray}{Nonlinear Option Pricing --- Study Guide}}
+\fancyhead[R]{\small\textcolor{gray}{M2 Probabilit\'es et Finance}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+% MATH SHORTCUTS
+% ============================================================
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\EQ}{\mathbb{E}^{\mathbb{Q}}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\B}{\mathcal{B}}
+\renewcommand{\L}{\mathcal{L}}
+\newcommand{\Phist}{\mathbb{P}^{\text{hist}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\supp}{sup}
+\DeclareMathOperator{\inff}{inf}
+\DeclareMathOperator{\argmax}{argmax}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\Huge\bfseries\color{darkblue} Nonlinear Option Pricing}\\[0.8cm]
+{\LARGE\color{medblue} Complete Study Guide}\\[1.5cm]
+
+{\Large Master 2 Probabilit\'es et Finance}\\[0.3cm]
+{\large Sorbonne Universit\'e \& \'Ecole Polytechnique}\\[0.3cm]
+{\large Julien Guyon}\\[2cm]
+
+\begin{tcolorbox}[colback=lightblue,colframe=darkblue,width=0.85\textwidth,arc=4pt]
+\centering
+\textbf{Contents:}\\[4pt]
+\begin{minipage}{0.8\textwidth}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Part 1} --- Course Structuring \& Key Tools
+  \item \textbf{Part 2} --- Exam Correction (March 4, 2025)
+  \item \textbf{Part 3} --- ``What You Must Know'' Summary Sheet
+  \item \textbf{Part 4} --- Tool Recall Table
+\end{enumerate}
+\end{minipage}
+\end{tcolorbox}
+
+\vfill
+{\small Prepared for exam preparation --- Deep understanding, not superficial correction}\\[0.3cm]
+{\small\textcolor{gray}{February 2026}}
+\end{titlepage}
+
+% ============================================================
+\tableofcontents
+\newpage
+
+% ============================================================
+% PART 1
+% ============================================================
+\part{Course Structuring}
+
+\section{Overview: What is Nonlinear Option Pricing?}
+
+Classical option pricing (Black--Scholes) is \textbf{linear}: the price is the expectation of the discounted payoff under a unique risk-neutral measure. The price of a portfolio equals the sum of individual prices.
+
+\textbf{Nonlinearity} arises when:
+\begin{itemize}[leftmargin=*]
+  \item The option can be exercised early (American/Bermudan) $\longrightarrow$ \textbf{optimal stopping}
+  \item Model parameters are uncertain (volatility, mortality) $\longrightarrow$ \textbf{stochastic control}
+  \item There is counterparty risk (CVA) $\longrightarrow$ \textbf{nonlinear source terms}
+  \item Markets are incomplete $\longrightarrow$ \textbf{multiple risk-neutral measures}
+  \item Transaction costs, illiquidity, different borrowing/lending rates $\longrightarrow$ \textbf{nonlinear PDEs}
+\end{itemize}
+
+The unifying mathematical theme: \textbf{nonlinear parabolic PDEs} and their \textbf{probabilistic representations} (BSDEs, stochastic control, branching diffusions).
+
+% ============================================================
+\section{Logical Structure of the Course}
+
+\subsection{Block A: Foundations --- Linear Option Pricing Review}
+\begin{itemize}[leftmargin=*]
+  \item Financial market models (SDEs, filtrations, Brownian motion)
+  \item Self-financing portfolios, arbitrage, ELMM (Equivalent Local Martingale Measures)
+  \item Super-replication, complete vs.\ incomplete markets
+  \item Feynman--Kac theorem: link between linear PDEs and SDEs
+  \item European option pricing as a conditional expectation
+\end{itemize}
+
+\subsection{Block B: Early Exercise --- Optimal Stopping}
+\begin{itemize}[leftmargin=*]
+  \item American and Bermudan option pricing as optimal stopping problems
+  \item \textbf{Snell envelope} (discrete time): smallest supermartingale dominating the payoff
+  \item \textbf{Variational inequality} (continuous time): $\max(\partial_t u + \L u - ru,\; g - u) = 0$
+  \item \textbf{Doob--Meyer decomposition}: supermartingale = martingale $-$ increasing process
+  \item Backward induction and regression algorithms (Longstaff--Schwartz, Tsitsiklis--Van Roy)
+  \item \textbf{Duality} (Rogers, Haugh--Kogan): maximization over stopping times $\leftrightarrow$ minimization over martingales
+  \item Lower bound (primal) and upper bound (dual) pricing
+\end{itemize}
+
+\subsection{Block C: Stochastic Control and HJB Equations}
+\begin{itemize}[leftmargin=*]
+  \item Controlled diffusions, dynamic programming principle (Bellman's principle)
+  \item \textbf{Hamilton--Jacobi--Bellman (HJB) PDE}: fully nonlinear PDE arising from optimization
+  \item \textbf{Verification theorem}: if a smooth function solves HJB, it equals the value function
+  \item Viscosity solutions for non-smooth cases
+  \item Applications: uncertain volatility, uncertain mortality, portfolio optimization (Merton)
+\end{itemize}
+
+\subsection{Block D: Backward Stochastic Differential Equations (BSDEs)}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{1st-order BSDEs}: probabilistic representation of semilinear PDEs
+  \begin{itemize}
+    \item Pardoux--Peng existence and uniqueness theorem
+    \item Numerical schemes: implicit, explicit, $\theta$-schemes
+    \item Applications: ULMM, CVA
+  \end{itemize}
+  \item \textbf{2nd-order BSDEs}: probabilistic representation of fully nonlinear PDEs
+  \begin{itemize}
+    \item Cheridito--Soner--Touzi--Victoir theory
+    \item Application: uncertain volatility model (BSB equation)
+    \item Malliavin weights for computing gamma
+  \end{itemize}
+\end{itemize}
+
+\subsection{Block E: Branching Diffusions and CVA}
+\begin{itemize}[leftmargin=*]
+  \item Credit Valuation Adjustment (CVA): pricing with counterparty default risk
+  \item Risky vs.\ risk-free closeout conventions
+  \item \textbf{KPP PDE} and its link to branching diffusion processes
+  \item \textbf{Marked branching diffusions} for arbitrary analytic nonlinearities
+  \item Blowup conditions, variance minimization
+  \item Deep BSDE solver (Han--Jentzen--E)
+\end{itemize}
+
+\subsection{Block F: Machine Learning Techniques}
+\begin{itemize}[leftmargin=*]
+  \item Parametric regression (polynomial, piecewise linear, cubic splines)
+  \item Nonparametric regression (Nadaraya--Watson, local linear regression)
+  \item Neural networks (Universal Approximation Theorem)
+  \item Regularization (Ridge/Tikhonov), cross-validation
+\end{itemize}
+
+% ============================================================
+\section{Core Definitions}
+
+\begin{definitionbox}[Definition 1: Snell Envelope (Discrete Time)]
+Given a discrete-time process $\{Z_k\}_{1 \le k \le N}$, the \textbf{Snell envelope} is:
+\[
+  U_k = \sup_{\tau \in \T_{k,N}} \E[Z_\tau \mid \F_k]
+\]
+It satisfies the \textbf{recursive scheme}:
+\[
+  U_N = Z_N, \qquad U_k = \max\{Z_k,\; \E[U_{k+1}\mid\F_k]\}, \quad k = 0,\ldots,N-1
+\]
+
+\textbf{Intuition:} The Snell envelope is the smallest supermartingale dominating $Z$. It gives the optimal value achievable by stopping at any future time. The optimal stopping time is the first time the process touches its envelope.
+\end{definitionbox}
+
+\begin{definitionbox}[Definition 2: Equivalent Local Martingale Measure (ELMM)]
+A measure $\Q \sim \Phist$ on $(\Omega,\F_T)$ such that for all assets $X^i$, the discounted price $\tilde{X}^i_t$ is a local martingale under $\Q$.
+
+Also called a \textbf{risk-neutral measure}. Under $\Q$, asset prices have drift equal to the risk-free rate.
+\end{definitionbox}
+
+\begin{definitionbox}[Definition 3: Complete Market]
+A market where every payoff is \textbf{attainable} (replicable by a self-financing portfolio). Equivalently: there exists a \textbf{unique} ELMM.
+\end{definitionbox}
+
+\begin{definitionbox}[Definition 4: American Option Price]
+\[
+  u(t,x) = \sup_{\tau \in \T_{t,T}} \EQ\!\left[D_{t,\tau}\, g(X_\tau) \mid X_t = x\right]
+\]
+where the supremum is over all stopping times $\tau \in [t,T]$.
+\end{definitionbox}
+
+\begin{definitionbox}[Definition 5: First-Order BSDE]
+A couple $(Y,Z)$ of adapted processes satisfying:
+\[
+  dY_t = -f(t,X_t,Y_t,Z_t)\dd t + Z_t \cdot dW_t, \quad Y_T = g(X_T)
+\]
+\textbf{Interpretation:} $Y_t$ = price, $Z_t$ = delta (hedge ratio), $f$ = source term encoding nonlinearity.
+\end{definitionbox}
+
+\begin{definitionbox}[Definition 6: Second-Order BSDE]
+A quadruple $(Y,Z,\Gamma,\alpha)$ satisfying:
+\begin{align*}
+  dY_t &= -f(t,X_t,Y_t,Z_t,\Gamma_t)\dd t + Z_t \circ \sigma(t,X_t)\,dW_t \\
+  dZ_t &= \alpha_t\dd t + \Gamma_t\,\sigma(t,X_t)\,dW_t
+\end{align*}
+with $Y_T = g(X_T)$. \textbf{Interpretation:} $Y$ = price, $Z$ = delta, $\Gamma$ = gamma.
+\end{definitionbox}
+
+\begin{definitionbox}[Definition 7: Admissible Portfolio]
+A portfolio strategy $\Delta$ is admissible if the discounted portfolio value $\tilde{\pi}_t$ is bounded from below: $\exists M \in \R$ such that $\tilde{\pi}_t \ge M$ a.s.\ for all $t$.
+\end{definitionbox}
+
+% ============================================================
+\section{Core Theorems}
+
+\begin{theorembox}[Theorem 1: Snell Envelope Characterization]
+The Snell envelope $\{U_k\}$ is the \textbf{smallest supermartingale dominating} $\{Z_k\}$. The optimal stopping time is:
+\[
+  \tau^*_k = \inf\{n \ge k : Z_n = U_n\}
+\]
+and the stopped process $\{U_{n \wedge \tau^*_k}\}_{n \ge k}$ is a martingale.
+\end{theorembox}
+
+\begin{theorembox}[Theorem 2: Doob--Meyer Decomposition]
+Any adapted integrable supermartingale $U_n$ admits a \textbf{unique} decomposition:
+\[
+  U_n = M_n - A_n
+\]
+where $M_n$ is a martingale and $A_n$ is a predictable increasing process with $A_0 = 0$.
+\end{theorembox}
+
+\begin{theorembox}[Theorem 3: Primal--Dual Formulation (Rogers, Haugh--Kogan)]
+\[
+  \sup_{\tau \in \T_{t,T}} \EQ[D_{t,\tau}F_\tau\mid\F_t]
+  = \inf_{M \in \M_{t,0}} \EQ\!\left[\sup_{t \le s \le T}(D_{t,s}F_s - M_s)\;\Big|\;\F_t\right]
+\]
+where $\M_{t,0}$ = set of all martingales with $M_t = 0$. The optimal $M^*$ is the martingale part of the Doob--Meyer decomposition of the Snell envelope.
+
+\textbf{Key consequence:} Any stopping time gives a \textbf{lower bound}. Any martingale gives an \textbf{upper bound}.
+\end{theorembox}
+
+\begin{theorembox}[Theorem 4: Variational Inequality for American Options]
+\[
+  \max\!\Big(\partial_t u + \L u - ru,\; g(x) - u(t,x)\Big) = 0, \quad u(T,x) = g(x)
+\]
+\begin{itemize}
+  \item $u \ge g$ \quad (option worth at least exercise value)
+  \item $\partial_t u + \L u - ru \le 0$ \quad (discounted price is a supermartingale)
+  \item $(\partial_t u + \L u - ru)(g - u) = 0$ \quad (complementarity)
+\end{itemize}
+\end{theorembox}
+
+\begin{theorembox}[Theorem 5: Hamilton--Jacobi--Bellman Equation]
+For $u(t,x) = \sup_{\alpha} \E[g(X_T^\alpha)\mid X_t^\alpha = x]$:
+\[
+  \partial_t u + \sup_{a \in A}\; \L^a u(t,x) = 0, \quad u(T,x) = g(x)
+\]
+Converts stochastic optimization into a (nonlinear) PDE.
+\end{theorembox}
+
+\begin{theorembox}[Theorem 6: Verification Theorem]
+If $U \in C^{1,2}$ solves the HJB equation with terminal condition $g$, and the optimal control $\alpha^*$ exists, then $U = u$ (the value function). Works in two steps: (i) $U \ge J$ for all controls; (ii) equality for $\alpha^*$.
+\end{theorembox}
+
+\begin{theorembox}[Theorem 7: Pardoux--Peng (Existence \& Uniqueness for 1-BSDEs)]
+If $f$ is Lipschitz in $(y,z)$ and $g \in L^2$, there exists a unique adapted solution $(Y,Z)$:
+\[
+  \sup_{0 \le t \le T} \E[Y_t^2] + \E\!\left[\int_0^T |Z_t|^2\dd t\right] < \infty
+\]
+\end{theorembox}
+
+\begin{theorembox}[Theorem 8: Feynman--Kac]
+If $u \in C^{1,2}$ solves $\partial_t u + \L u - ru + f = 0$, $u(T,x) = g(x)$, then:
+\[
+  u(t,x) = \EQ\!\left[\int_t^T e^{-\int_t^s r\dd u}\, f(s,X_s)\dd s + e^{-\int_t^T r\dd s}\, g(X_T)\;\Big|\;X_t = x\right]
+\]
+\textbf{Generalization:} 1-BSDEs extend this to semilinear PDEs; 2-BSDEs to fully nonlinear PDEs.
+\end{theorembox}
+
+\begin{theorembox}[Theorem 9: Super-Replication Price (El Karoui--Quenez, Kramkov)]
+\[
+  B_t(F_T) = \inf_{\Q \in \text{ELMM}} \EQ[D_{tT}F_T\mid\F_t], \qquad
+  S_t(F_T) = \sup_{\Q \in \text{ELMM}} \EQ[D_{tT}F_T\mid\F_t]
+\]
+\end{theorembox}
+
+\begin{theorembox}[Theorem 10: KPP PDE and Branching Diffusions]
+$\displaystyle\hat{u}(t,x) = \E_{t,x}\!\left[\prod_{i=1}^{N_T} g(z_T^i)\right]$ solves:
+\[
+  \partial_t u + \L u + \beta\!\left(\sum_{k=0}^\infty p_k\, u^k - u\right) = 0, \quad u(T,x) = g(x)
+\]
+where $N_T$ = number of alive particles in a branching diffusion with rate $\beta$ and offspring distribution $(p_k)$.
+\end{theorembox}
+
+% ============================================================
+\section{Central Tools --- What Each Is Used For}
+
+\begin{center}
+\small
+\begin{longtable}{>{\bfseries}p{3.8cm} p{5.5cm} p{4.5cm}}
+\toprule
+\textbf{Tool} & \textbf{Used For} & \textbf{Type of Problem} \\
+\midrule
+\endhead
+Snell Envelope & Optimal stopping value; smallest dominating supermartingale & American/Bermudan options \\[4pt]
+Doob--Meyer Decomposition & Extracting the martingale part; finding optimal hedge & Dual formulation \\[4pt]
+Variational Inequality & PDE characterization of American price & American options (continuous) \\[4pt]
+HJB Equation & Converting stochastic control to nonlinear PDE & UVM, portfolio optimization \\[4pt]
+Verification Theorem & Proving candidate = value function & Stochastic control \\[4pt]
+Bellman's Principle & Breaking optimization into stages & All control problems \\[4pt]
+1-BSDE & Probabilistic repr.\ of semilinear PDEs & ULMM, CVA \\[4pt]
+2-BSDE & Probabilistic repr.\ of fully nonlinear PDEs & Uncertain volatility \\[4pt]
+Branching Diffusions & MC for nonlinear PDEs without regression & CVA \\[4pt]
+Feynman--Kac & Link linear PDEs $\leftrightarrow$ conditional expectations & European pricing \\[4pt]
+Longstaff--Schwartz & MC for American/Bermudan options & Lower bound pricing \\[4pt]
+Rogers Duality & Upper bound for American/Bermudan & Confidence intervals \\[4pt]
+Regression (ML) & Estimating $\E[Y\mid X]$ & Core ingredient of all MC \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ============================================================
+\section{Deep Ideas vs.\ Technical Details}
+
+\subsection{Conceptually Important (Must Understand Deeply)}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Nonlinearity breaks pricing linearity}: portfolio price $\neq$ sum of individual prices.
+  \item \textbf{Snell envelope = dynamic programming for stopping}: backward induction captures the essence.
+  \item \textbf{Duality}: primal (sup over stopping times) = dual (inf over martingales).
+  \item \textbf{BSDEs generalize Feynman--Kac}: 1-BSDE for semilinear, 2-BSDE for fully nonlinear.
+  \item \textbf{Stochastic control $\to$ HJB PDE}: optimizing over adapted processes translates to optimizing in the PDE.
+  \item \textbf{UVM = robust super-replication}: worst-case pricing = super-replication over a family of models.
+  \item \textbf{Branching diffusions bypass regression}: a fundamentally different MC approach to nonlinear PDEs.
+\end{enumerate}
+
+\subsection{Technical Details (Useful but Secondary)}
+\begin{itemize}[leftmargin=*]
+  \item Specific regression basis functions
+  \item Convergence rates of discretization schemes
+  \item Malliavin weight formulas (know they exist, not memorize)
+  \item Neural network architecture details
+\end{itemize}
+
+% ============================================================
+\newpage
+\part{Exam Correction --- March 4, 2025}
+
+\textit{Nonlinear Option Pricing --- Final Exam (2h30). Julien Guyon.}
+
+% ============================================================
+\section{Exercise 1: Multiplicative Dual Method for American Options}
+
+\subsection{Context and Setup}
+
+In a complete market, with $(X_t)$ the price of a risky asset and $\F$ its natural filtration, the American option price with payoff $g(X_t)$ is:
+\begin{equation}\tag{1}
+  u(t,x) = \sup_{\tau \in \T_{t,T}} \EQ\!\left[D_{t,\tau}\, g(X_\tau) \mid X_t = x\right]
+\end{equation}
+
+\textbf{Classical (additive) dual:}
+\begin{equation}\tag{2}
+  u(t,x) = \inf_{M \in \M_{t,0}} \EQ\!\left[\sup_{t \le s \le T}(D_{t,s}g(X_s) - M_s)\;\Big|\;X_t = x\right]
+\end{equation}
+
+\textbf{Goal:} Prove a \textbf{multiplicative} dual. For $g \ge 0$:
+\begin{equation}\tag{3}
+  u(t,x) = \inf_{B \in \B_{t,1}} \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s}\cdot B_T\;\Big|\;X_t = x\right]
+\end{equation}
+where $\B_{t,1}$ is the set of all right-continuous positive martingales starting from $1$ at $t$.
+
+The Snell envelope $S^{(t)}$ admits a \textbf{multiplicative Doob--Meyer decomposition}:
+\[
+  S_s^{(t)} = B_s\, A_s, \quad s \in [t,T]
+\]
+with $B$ a nonneg.\ local martingale ($B_0=1$) and $A$ a positive non-increasing process.
+
+% ============================================================
+\subsection{Question 1: Preconditioning}
+
+\textbf{Statement.} Let $B \in \B_{t,1}$ and $\tau \in \T_{t,T}$. Prove:
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\EQ\!\left[\frac{D_{t,\tau}g(X_\tau)}{B_\tau}\,B_T\;\Big|\;\F_t\right] = \EQ[D_{t,\tau}g(X_\tau)\mid\F_t]$
+\item $\displaystyle\EQ[D_{t,\tau}g(X_\tau)\mid\F_t] \le \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s}\,B_T\;\Big|\;\F_t\right]$
+\end{enumerate}
+
+\begin{solutionbox}
+\textbf{(a)} By the tower property:
+\[
+  \EQ\!\left[\frac{D_{t,\tau}g(X_\tau)}{B_\tau}\,B_T\;\Big|\;\F_t\right]
+  = \EQ\!\left[\frac{D_{t,\tau}g(X_\tau)}{B_\tau}\;\EQ[B_T\mid\F_\tau]\;\Big|\;\F_t\right]
+\]
+Since $B$ is a martingale, $\EQ[B_T\mid\F_\tau] = B_\tau$. Therefore:
+\[
+  = \EQ\!\left[\frac{D_{t,\tau}g(X_\tau)}{B_\tau}\cdot B_\tau\;\Big|\;\F_t\right]
+  = \EQ[D_{t,\tau}g(X_\tau)\mid\F_t]
+\]
+
+\textbf{Tools:} Tower property + optional sampling theorem for martingales.
+
+\medskip
+\textbf{(b)} Since $g \ge 0$ and $B > 0$:
+\[
+  \frac{D_{t,\tau}g(X_\tau)}{B_\tau} \le \sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s}
+\]
+Multiplying by $B_T \ge 0$ and taking conditional expectations:
+\[
+  \EQ[D_{t,\tau}g(X_\tau)\mid\F_t]
+  = \EQ\!\left[\frac{D_{t,\tau}g(X_\tau)}{B_\tau}\,B_T\;\Big|\;\F_t\right]
+  \le \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s}\,B_T\;\Big|\;\F_t\right]
+\]
+\end{solutionbox}
+
+\begin{trapbox}
+The inequality requires $g \ge 0$ (hence $B_T \ge 0$ preserves the inequality). This is why the multiplicative dual is restricted to \textbf{nonnegative payoffs}.
+\end{trapbox}
+
+% ============================================================
+\subsection{Question 2: Inequality}
+
+\textbf{Statement.} Conclude that:
+\begin{equation}\tag{5}
+  \sup_{\tau \in \T_{t,T}} \EQ[D_{t,\tau}g(X_\tau)\mid\F_t]
+  \le \inf_{B \in \B_{t,1}} \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s}\,B_T\;\Big|\;\F_t\right]
+\end{equation}
+
+\begin{solutionbox}
+From Question 1(b), for any fixed $B \in \B_{t,1}$ and any $\tau \in \T_{t,T}$:
+\[
+  \EQ[D_{t,\tau}g(X_\tau)\mid\F_t]
+  \le \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s}\,B_T\;\Big|\;\F_t\right]
+\]
+The RHS does not depend on $\tau$. Taking the sup over $\tau$, then the inf over $B$, yields~(5).
+
+\textbf{Tool:} Weak duality argument (same structure as the additive case).
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 3: Multiplicative Decomposition}
+
+\textbf{Statement.} Renormalizing $B_s^* := B_s/B_t$ from the multiplicative Doob--Meyer decomposition of $S^{(t)}$, prove:
+\[
+  \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s^*}\,B_T^*\;\Big|\;\F_t\right] \le S_t^{(t)}
+\]
+
+\begin{solutionbox}
+Since $D_{t,s}g(X_s) \le S_s^{(t)} = B_s A_s$ (Snell envelope dominates the payoff):
+\[
+  \frac{D_{t,s}g(X_s)}{B_s^*} = \frac{B_t \cdot D_{t,s}g(X_s)}{B_s}
+  \le \frac{B_t \cdot B_s A_s}{B_s} = B_t A_s \le B_t A_t = S_t^{(t)}
+\]
+since $A$ is non-increasing ($A_s \le A_t$ for $s \ge t$). This holds for all $s$, hence:
+\[
+  \sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s^*} \le S_t^{(t)}
+\]
+Multiplying by $B_T^* \ge 0$ and taking conditional expectation ($\EQ[B_T^*\mid\F_t] = 1$):
+\[
+  \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s^*}\,B_T^*\;\Big|\;\F_t\right]
+  \le S_t^{(t)} \cdot \EQ[B_T^*\mid\F_t] = S_t^{(t)} \quad\square
+\]
+
+\textbf{Tools:} Multiplicative Doob--Meyer, Snell envelope domination, monotonicity of $A$, martingale property of $B^*$.
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 4: Strong Duality --- Equality (3)}
+
+\begin{solutionbox}
+From Q2: $\text{LHS}(3) \le \text{RHS}(3)$ \quad (weak duality).
+
+From Q3: The specific martingale $B^* = B/B_t$ achieves $\text{RHS}(3) \le S_t^{(t)} = u(t,x) = \text{LHS}(3)$.
+
+Combining both inequalities:
+\[
+  \boxed{u(t,x) = \inf_{B \in \B_{t,1}} \EQ\!\left[\sup_{t \le s \le T}\frac{D_{t,s}g(X_s)}{B_s}\,B_T\;\Big|\;X_t = x\right]}
+\]
+
+\textbf{Tool:} Strong duality = weak duality + exhibiting the optimizer.
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 5: Discrete Multiplicative Decomposition}
+
+\textbf{Statement.} Let $(S_n)_{n \ge 0}$ be a positive supermartingale. Define:
+\[
+  \frac{B_{n+1}}{B_n} = \frac{S_{n+1}}{\E[S_{n+1}\mid\F_n]}, \qquad
+  \frac{A_{n+1}}{A_n} = \frac{\E[S_{n+1}\mid\F_n]}{S_n}
+\]
+with $A_0 = 1$, $B_0 = S_0$. Show $B$ is a positive martingale, $A$ is non-increasing, and $S_n = B_n A_n$.
+
+\begin{solutionbox}
+\textbf{$B$ is a positive martingale:} Since $S_{n+1} > 0$ and $\E[S_{n+1}\mid\F_n] > 0$, each ratio is positive. Moreover:
+\[
+  \E\!\left[\frac{B_{n+1}}{B_n}\;\Big|\;\F_n\right]
+  = \frac{\E[S_{n+1}\mid\F_n]}{\E[S_{n+1}\mid\F_n]} = 1
+  \implies \E[B_{n+1}\mid\F_n] = B_n \quad\checkmark
+\]
+
+\textbf{$A$ is non-increasing:} $\displaystyle\frac{A_{n+1}}{A_n} = \frac{\E[S_{n+1}\mid\F_n]}{S_n} \le 1$ since $S$ is a supermartingale. $\checkmark$
+
+\textbf{$S_n = B_n A_n$:} The telescoping product gives:
+\[
+  B_n A_n = S_0 \prod_{k=0}^{n-1}\frac{S_{k+1}}{\E[S_{k+1}\mid\F_k]} \times \prod_{k=0}^{n-1}\frac{\E[S_{k+1}\mid\F_k]}{S_k}
+  = S_0 \prod_{k=0}^{n-1}\frac{S_{k+1}}{S_k} = S_n \quad\square
+\]
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 6: Monte Carlo Method}
+
+\begin{solutionbox}
+\textbf{Step 1 (Primal):} Run Longstaff--Schwartz with $n_1$ paths to get a near-optimal exercise strategy $\hat{\tau}$. Define $V_{t_i} \approx \EQ[D_{0,\hat{\tau}_i}F_{\hat{\tau}_i}\mid\F_{t_i}]$ as approximation to the Snell envelope.
+
+\textbf{Step 2 (Build multiplicative martingale):} Simulate $n_2$ new paths. At each date $t_i$, estimate $V_{t_i}$ and $\E[V_{t_{i+1}}\mid\F_{t_i}]$ by nested MC. Construct:
+\[
+  \frac{B_{t_{i+1}}}{B_{t_i}} = \frac{V_{t_{i+1}}}{\E[V_{t_{i+1}}\mid\F_{t_i}]}
+\]
+
+\textbf{Step 3 (Upper bound):} Normalize $B_s^* = B_s/B_t$. Compute:
+\[
+  \hat{u}_{\text{upper}} = \frac{1}{n_2}\sum_{p=1}^{n_2}\max_{1 \le i \le N}\frac{D_{t,t_i}g(X_{t_i}^p)}{B_{t_i}^{*,p}}\cdot B_T^{*,p}
+\]
+
+For nonneg.\ payoffs, the multiplicative dual avoids negative intermediate values and can produce tighter bounds.
+\end{solutionbox}
+
+% ============================================================
+\section{Exercise 2: The Merton Problem}
+
+\subsection{Context}
+
+Investor invests over $[0,T]$ in risk-free asset $B_t$ (rate $r$) and stock $S_t$ (return $\mu > r$, vol $\sigma$):
+\[
+  dB_t = rB_t\dd t, \qquad dS_t = \mu S_t\dd t + \sigma S_t\dd W_t
+\]
+$X_t = X_t^B + X_t^S$ = total wealth, $\pi_t = X_t^S/X_t$ = proportion in stock.
+
+Goal: $u(t,x) = \sup_{\pi \in \A(t,x)} \E[g(X_T)\mid X_t = x]$.
+
+% ============================================================
+\subsection{Question 1: Wealth SDE}
+
+\begin{solutionbox}
+$\Delta_t^S = \pi_t X_t / S_t$ (units of stock), $\Delta_t^B = (1-\pi_t)X_t/B_t$ (units of risk-free asset).
+
+Self-financing:
+\begin{align*}
+  dX_t &= \Delta_t^B\,dB_t + \Delta_t^S\,dS_t \\
+  &= (1-\pi_t)X_t\,r\dd t + \pi_t X_t(\mu\dd t + \sigma\dd W_t) \\
+  &= \boxed{(r + \pi_t(\mu-r))X_t\dd t + \sigma\pi_t X_t\dd W_t}
+\end{align*}
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 2: HJB Equation}
+
+\begin{solutionbox}
+The It\^o generator with control $\pi$: $\L^\pi = (r+\pi(\mu-r))x\partial_x + \tfrac{1}{2}\sigma^2\pi^2 x^2\partial_{xx}$.
+
+\textbf{HJB:} $\partial_t v + \sup_{\pi}\bigl\{(r+\pi(\mu-r))x\partial_x v + \tfrac{1}{2}\sigma^2\pi^2 x^2\partial_{xx}v\bigr\} = 0$.
+
+\textbf{FOC} (derivative w.r.t.\ $\pi$):
+\[
+  (\mu-r)x\partial_x v + \sigma^2\pi x^2 \partial_{xx}v = 0
+  \implies \boxed{\pi^*(t,x) = -\frac{(\mu-r)\partial_x v}{\sigma^2 x\,\partial_{xx}v}}
+\]
+Second-order condition requires $\partial_{xx}v < 0$ (concavity in $x$).
+
+Substituting $\pi^*$ back:
+\[
+  \boxed{\partial_t v + rx\partial_x v + \pi^*(\mu-r)x\partial_x v + \tfrac{1}{2}(\pi^*)^2\sigma^2 x^2\partial_{xx}v = 0}
+\]
+with $v(T,x) = g(x)$.
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 3: Power Utility}
+
+\textbf{Statement.} With $g(x) = x^p/p$, $p \in (0,1)$, find $v(t,x) = e^{\rho(T-t)}g(x)$.
+
+\begin{solutionbox}
+Try $v(t,x) = \varphi(t)\,x^p/p$. Compute $\partial_x v = \varphi\,x^{p-1}$, $\partial_{xx}v = \varphi(p-1)x^{p-2}$.
+
+Optimal control:
+\[
+  \pi^* = -\frac{(\mu-r)}{\sigma^2(p-1)} = \frac{\mu-r}{\sigma^2(1-p)} \quad (\text{constant!})
+\]
+
+Substituting into HJB and simplifying:
+\[
+  \varphi'(t) + \rho\,\varphi(t) = 0, \qquad \varphi(T)=1
+\]
+where $\rho = p\!\left[r + \dfrac{(\mu-r)^2}{2\sigma^2(1-p)}\right]$.
+
+\medskip
+Solution: $\varphi(t) = e^{\rho(T-t)}$, hence $\boxed{v(t,x) = e^{\rho(T-t)}\,\dfrac{x^p}{p}}$.
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 4: Optimal Strategy}
+
+\begin{solutionbox}
+\[
+  \boxed{\pi^* = \frac{\mu-r}{\sigma^2(1-p)}} \qquad\text{(Merton ratio)}
+\]
+\begin{itemize}
+  \item \textbf{Constant} fraction in stock --- independent of time and wealth.
+  \item Increases with Sharpe ratio $(\mu-r)/\sigma$.
+  \item Increases with risk tolerance (larger $p$).
+  \item Continuously rebalance to maintain this proportion.
+  \item \textbf{Contrarian strategy}: sell after rise, buy after drop.
+\end{itemize}
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 5: Verification Theorem}
+
+\begin{solutionbox}
+\textbf{Explicit formula:} With constant $\pi^*$, $X_t^*$ is a geometric Brownian motion:
+\[
+  X_t^* = x\exp\!\left[\left(r+\pi^*(\mu-r)-\tfrac{1}{2}\sigma^2(\pi^*)^2\right)(t-t_0) + \sigma\pi^* (W_t - W_{t_0})\right]
+\]
+
+\textbf{(a)} For any admissible $\pi$, apply It\^o to $v(t,X_t^\pi)$:
+\[
+  v(T,X_T^\pi) = v(t,x) + \int_t^T(\partial_s v + \L^{\pi_s}v)\dd s + \text{martingale}
+\]
+By HJB: $\partial_s v + \L^{\pi_s}v \le 0$ for all $\pi$. Taking expectation: $\E[g(X_T^\pi)\mid X_t=x] \le v(t,x)$.
+
+\textbf{(b)} For $\pi = \pi^*$: $\partial_s v + \L^{\pi^*}v = 0$, so equality holds: $J(t,x,\pi^*) = v(t,x)$.
+
+\textbf{Conclusion:} $u(t,x) = \sup_\pi J(t,x,\pi) = v(t,x)$. \quad $\square$
+\end{solutionbox}
+
+% ============================================================
+\section{Exercise 3: Numerical Methods for CVA}
+
+\subsection{Context}
+
+\begin{itemize}[leftmargin=*]
+  \item Zero interest rates/dividends/repo. Market: $dX_t^i = b_i\dd t + \sum_j \sigma_{ij}\dd W_t^j$.
+  \item Derivative pays $h(X_T)$ at maturity.
+  \item Issuer default: $\tau \sim \text{Exp}(\lambda)$, independent of $W$.
+  \item At default: pays $h_D(\tau,X_\tau)$.
+  \item Risky value (given $\tau > t$):
+  \[
+    v(t,x) = \E\!\left[h(X_T)\ind_{\tau\ge T} + h_D(\tau,X_\tau)\ind_{\tau<T}\;\Big|\;X_t=x,\;\tau>t\right]
+  \]
+\end{itemize}
+
+% ============================================================
+\subsection{Question 1: Default Probability and Risky Value}
+
+\begin{solutionbox}
+$\mathbb{P}(\tau \ge T\mid\tau > t) = e^{-\lambda(T-t)}$. Conditional density: $f(s) = \lambda e^{-\lambda(s-t)}$ for $s > t$.
+
+Decomposing and using independence of $\tau$ and $X$:
+\begin{align*}
+  v(t,x) &= e^{-\lambda(T-t)}\E[h(X_T)\mid X_t=x] + \int_t^T \lambda e^{-\lambda(s-t)}\E[h_D(s,X_s)\mid X_t=x]\dd s \\[4pt]
+  &= \boxed{\E\!\left[e^{-\lambda(T-t)}h(X_T) + \int_t^T \lambda e^{-\lambda(s-t)}h_D(s,X_s)\dd s\;\Big|\;X_t=x\right]}
+\end{align*}
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 2: PDE via Feynman--Kac}
+
+\begin{solutionbox}
+The stochastic representation is a Feynman--Kac formula with discount rate $\lambda$ and source $\lambda h_D$:
+\[
+  \boxed{\partial_t v + \L v + \lambda(h_D(t,x) - v(t,x)) = 0, \quad v(T,x) = h(x)}
+\]
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 3: Risky Closeout Convention}
+
+\begin{solutionbox}
+\textbf{Why $h_D = Rv^+ - v^-$:}
+\begin{itemize}
+  \item If $v > 0$ (we are owed money): we only recover fraction $R$ $\Rightarrow$ receive $Rv^+$.
+  \item If $v < 0$ (we owe money): pay full amount $\Rightarrow$ pay $v^- = |v|$.
+\end{itemize}
+
+\textbf{PDE derivation.} Substituting: $\lambda(Rv^+ - v^- - v) = \lambda(Rv^+ - v^+) = -\beta v^+$ where $\beta = \lambda(1-R)$:
+\[
+  \partial_t v + \L v - \beta v^+ = 0, \quad v(T,x) = h(x)
+\]
+
+\textbf{Change of variable:} $u = -v$, $g = -h$:
+\[
+  \boxed{\partial_t u + \L u + \beta(u^+ - u) = 0, \quad u(T,x) = g(x)}
+\]
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 4: MC Method \#1 --- Perturbation}
+
+\begin{solutionbox}
+\textbf{(a)} First-order expansion for small $\beta$:
+\[
+  \hat{u}(t,x) = e^{-\beta(T-t)}\!\left(\E[g(X_T)\mid X_t\!=\!x] + \beta\!\int_t^T\!\E\bigl[\E[g(X_T)\mid X_s]^+\;\big|\;X_t\!=\!x\bigr]\dd s\right)
+\]
+
+\textbf{(b)} Estimate $\E[g(X_T)\mid X_s]^+$ by nested MC (launch $M$ sub-paths from $X_s$). \textbf{Biased high} by Jensen ($x^+$ is convex).
+
+\textbf{(c)} Complexity: $O(N \times K \times M)$ (cubic). Global estimator is biased high.
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 5: MC Method \#2 --- BSDE}
+
+\begin{solutionbox}
+\textbf{(a)} The BSDE: $dY_t = \beta Y_t^-\dd t + Z_t\cdot dW_t$, \quad $Y_T = g(X_T)$.
+
+\textbf{(b) Implicit scheme:}
+\[
+  Y_{i-1}^I = \E_{i-1}[Y_i^I] - \beta(Y_{i-1}^I)^-\Delta t
+\]
+\begin{itemize}
+  \item If $\E_{i-1}[Y_i^I] \ge 0$: then $Y_{i-1}^I = \E_{i-1}[Y_i^I] \ge 0$.
+  \item If $\E_{i-1}[Y_i^I] < 0$: then $Y_{i-1}^I = \dfrac{\E_{i-1}[Y_i^I]}{1+\beta\Delta t} < 0$.
+\end{itemize}
+\[
+  \boxed{Y_{i-1}^I = \frac{\E_{i-1}[Y_i^I]}{1 + \beta\Delta t\;\ind_{\E_{i-1}[Y_i^I]\le 0}}}
+\]
+
+\textbf{(c) Explicit scheme:}
+\[
+  Y_{i-1}^E = \E_{i-1}[Y_i^E] - \beta\,\E_{i-1}[(Y_i^E)^-]\,\Delta t
+\]
+For small $\Delta t$: $Y_{i-1}^E \ge Y_{i-1}^I$ (explicit captures more negative excursions, adds larger correction).
+
+\textbf{(e) $\theta$-scheme:}
+\[
+  Y_{i-1}^\theta = \E_{i-1}[Y_i^\theta] - \theta\beta(Y_{i-1}^\theta)^-\Delta t - (1-\theta)\beta\,\E_{i-1}[(Y_i^\theta)^-]\Delta t
+\]
+$\theta=0$: explicit. $\theta=1$: implicit. $\theta=1/2$: Crank--Nicolson (second-order accuracy).
+
+\textbf{(f)} Two methods for conditional expectations: (1) parametric regression; (2) kernel regression (Nadaraya--Watson).
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 6: Comparison of MC Methods}
+
+\begin{solutionbox}
+\begin{center}
+\small
+\begin{tabular}{p{2.5cm}p{5cm}p{5cm}}
+\toprule
+ & \textbf{MC Method \#1 (Perturbation)} & \textbf{MC Method \#2 (BSDE)} \\
+\midrule
+Benefits & Simple, no regression needed & Exact (up to discretization), works $\forall\beta$ \\
+Drawbacks & Only approx.\ (small $\beta$), biased, $O(NKM)$ & Regression needed, error propagation, harder to implement \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{solutionbox}
+
+% ============================================================
+\subsection{Question 7: Bilateral Counterparty Risk}
+
+\begin{solutionbox}
+Now both issuer and holder can default. $\tau_I\sim\text{Exp}(\lambda)$, $\tau_H\sim\text{Exp}(\mu)$, independent.
+
+\begin{itemize}
+  \item $\tau_{\min} = \min(\tau_I,\tau_H) \sim \text{Exp}(\lambda+\mu)$.
+  \item \textbf{Q1 modified:} Replace $\lambda$ by $\lambda + \mu$; default payoff depends on who defaults first.
+  \item \textbf{Q2 modified:} PDE becomes $\partial_t v + \L v + \lambda(h_D^I - v) + \mu(h_D^H - v) = 0$.
+  \item \textbf{Q3 modified:} With risky closeout for both parties ($\beta_I = \lambda(1-R)$, $\beta_H = \mu(1-R_H)$):
+  \[
+    \partial_t v + \L v - \beta_I v^+ + \beta_H v^- = 0
+  \]
+  Setting $u=-v$: $\partial_t u + \L u + \beta_I u^- - \beta_H u^+ = 0$, still a semilinear PDE solvable by BSDE/branching methods.
+\end{itemize}
+\end{solutionbox}
+
+% ============================================================
+\newpage
+\part{``What You Must Know'' Summary}
+
+% ============================================================
+\section{A) Pure Theory to Memorize}
+
+\subsection{Core Definitions to State Precisely}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Snell envelope} --- recursive formula and characterization as smallest dominating supermartingale
+  \item \textbf{ELMM} --- equivalent local martingale measure
+  \item \textbf{Complete market} $\Leftrightarrow$ unique ELMM
+  \item \textbf{American option price} as supremum over stopping times
+  \item \textbf{1-BSDE definition}: $dY = -f\dd t + Z\cdot dW$, $Y_T = g(X_T)$
+  \item \textbf{2-BSDE definition}: additionally $dZ = \alpha\dd t + \Gamma\sigma\,dW$
+  \item \textbf{Admissible portfolio} --- bounded from below
+  \item \textbf{Self-financing} --- $d\pi = \sum \Delta_i\,dX_i$
+\end{enumerate}
+
+\subsection{Core Theorems to State and Know Proof Ideas}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Doob--Meyer decomposition}: supermartingale = martingale $-$ increasing predictable
+  \item \textbf{Rogers duality}: sup over stopping times = inf over martingales
+  \item \textbf{Verification theorem}: smooth solution of HJB = value function
+  \item \textbf{Pardoux--Peng}: existence/uniqueness of BSDE under Lipschitz
+  \item \textbf{Feynman--Kac}: stochastic representation of linear PDE solutions
+  \item \textbf{KPP/branching diffusion}: $\hat{u} = \E[\prod g(z_T^i)]$ solves KPP PDE
+\end{enumerate}
+
+% ============================================================
+\section{B) Proof Techniques to Master}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Weak duality argument:} For any $\tau$ and any martingale $M$: $\E[D_\tau F_\tau] = \E[D_\tau F_\tau - M_\tau] \le \E[\sup_s(D_sF_s - M_s)]$. Always explain the optional sampling step.
+  
+  \item \textbf{Verification theorem pattern:} (i)~Apply It\^o with arbitrary control $\to$ get $\le$ by HJB. (ii)~Apply It\^o with optimal control $\to$ get $=$. (iii)~Conclude.
+  
+  \item \textbf{Feynman--Kac derivation:} Apply It\^o to $u(t,X_t)$, use PDE to eliminate drift, conclude a process is a martingale.
+  
+  \item \textbf{BSDE from PDE:} Apply It\^o to $Y_t = u(t,X_t)$, identify $Z_t = \sigma^T D_x u$, use PDE to get driver.
+  
+  \item \textbf{Conditioning over default time:} Decompose into $\{\tau \ge T\}$ and $\{\tau < T\}$, use independence, integrate over density.
+  
+  \item \textbf{Branching diffusion proof:} Condition on first branching $\tau$; if $\tau \ge T$ one particle survives; if $\tau < T$, use independence of offspring, integrate over offspring distribution to get $f(\hat{u})$.
+\end{enumerate}
+
+% ============================================================
+\section{C) Standard Patterns in Nonlinear Options Problems}
+
+\begin{remarkbox}[Pattern 1: ``Write the PDE, then identify the BSDE'']
+Set $Y = u(t,X)$, $Z = \sigma^T Du$, apply It\^o $\to$ get BSDE.
+\begin{itemize}
+  \item Nonlinearity in $u, Du$ $\Rightarrow$ 1-BSDE (semilinear)
+  \item Nonlinearity in $D^2u$ $\Rightarrow$ 2-BSDE (fully nonlinear)
+\end{itemize}
+\end{remarkbox}
+
+\begin{remarkbox}[Pattern 2: ``Stochastic control $\to$ HJB $\to$ optimize'']
+Write controlled SDE $\to$ HJB: $\partial_t u + \sup_a\{\L^a u + f\} = 0$ $\to$ FOC to find $\alpha^*$ $\to$ substitute back.
+\end{remarkbox}
+
+\begin{remarkbox}[Pattern 3: ``Default risk $\to$ survival $\times$ payoffs'']
+Decompose: survival + default. Use independence. Get PDE with $\lambda(h_D - u)$ source term.
+\end{remarkbox}
+
+\begin{remarkbox}[Pattern 4: ``American $\to$ Snell envelope $\to$ duality'']
+Primal = sup over $\tau$ (backward induction). Dual = inf over martingales (Doob--Meyer). Lower bound = any stopping rule. Upper bound = any martingale.
+\end{remarkbox}
+
+\begin{remarkbox}[Pattern 5: ``Regression for conditional expectation'']
+Longstaff--Schwartz: regress future cashflows on current state. BSDE: regress $Y_i$ or $Y_i\Delta W_i$ on $X_{i-1}$. Choice of basis is critical.
+\end{remarkbox}
+
+% ============================================================
+\section{Typical Exam Tricks \& Tips for Full Points}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{``Prove an inequality'':} State direction, cite the tool (optional sampling, Jensen, supermartingale property).
+  
+  \item \textbf{``Use Feynman--Kac'':} State the theorem precisely, identify $f$, $g$, $r$ in the PDE.
+  
+  \item \textbf{``Bias question'':} Jensen's inequality is almost always the answer. $\E[\max(a,\bar{X})] \ge \max(a,\E[\bar{X}])$.
+  
+  \item \textbf{``Compare implicit/explicit'':} Implicit = solve at $t_{i-1}$ (root-finding, more stable). Explicit = evaluate at $t_i$ (simpler, less stable). $\theta$-scheme = mix.
+  
+  \item \textbf{``Preconditioning'':} Tower property + martingale property at stopping times.
+  
+  \item \textbf{``Upper bound for American options'':} Must use duality. Key = building a good martingale.
+  
+  \item \textbf{``CVA closeout'':} Always check risky ($M=u$) vs.\ risk-free ($M=$ risk-free value). This changes the PDE fundamentally.
+\end{enumerate}
+
+% ============================================================
+\newpage
+\part{Tool Recall Table}
+
+\section{Detailed Question-by-Question Table}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{p{1.2cm}p{1.5cm}p{3.2cm}p{2.8cm}p{2.2cm}p{2.2cm}}
+\toprule
+\textbf{Exo} & \textbf{Q} & \textbf{Tool Used} & \textbf{Why Needed} & \textbf{Theorem} & \textbf{Problem Type} \\
+\midrule
+\endhead
+1 & 1 & Tower property + Optional sampling & Show $\E[\cdots B_T\mid\F_t] = \E[\cdots\mid\F_t]$ & Martingale optional sampling & Duality \\[6pt]
+
+1 & 2 & Weak duality & Sup over $\tau$, inf over $B$ gives ineq.\ & Primal-dual & Duality \\[6pt]
+
+1 & 3 & Multiplicative Doob--Meyer + Snell envelope & Optimal $B^*$ achieves bound & Doob--Meyer & Optimal stopping \\[6pt]
+
+1 & 4 & Strong duality & Weak $\le$ + optimizer $\ge$ $=$ equality & Rogers (multiplicative) & Duality \\[6pt]
+
+1 & 5 & Ratio decomposition & Build $B_n,A_n$ explicitly & Doob decomp.\ (discrete) & Optimal stopping \\[6pt]
+
+1 & 6 & Longstaff--Schwartz + nested MC & MC upper bound & Duality + regression & Numerical \\[6pt]
+\midrule
+
+2 & 1 & Self-financing SDE & Derive controlled wealth eq. & Portfolio theory & Stochastic control \\[6pt]
+
+2 & 2 & HJB + FOC & Control $\to$ nonlinear PDE & HJB equation & Stochastic control \\[6pt]
+
+2 & 3 & Separation of variables & Reduce PDE to ODE & HJB + ansatz & Stochastic control \\[6pt]
+
+2 & 4 & Merton ratio & Constant-proportion strategy & HJB FOC & Stochastic control \\[6pt]
+
+2 & 5 & Verification theorem & Candidate = value function & Verification thm & Stochastic control \\[6pt]
+\midrule
+
+3 & 1 & Exp.\ distribution + independence & Survival prob.\ + risky value & Poisson / Feynman--Kac & CVA / PDE \\[6pt]
+
+3 & 2 & Feynman--Kac & PDE from stoch.\ repr. & Feynman--Kac & PDE \\[6pt]
+
+3 & 3 & CVA risky closeout & Derive semilinear PDE & CVA conventions & Nonlinear PDE \\[6pt]
+
+3 & 4 & Perturbation + nested MC & 1st-order approx.\ for small $\beta$ & Taylor + Feynman--Kac & Numerical \\[6pt]
+
+3 & 5 & 1-BSDE discretization & Backward scheme for PDE & Pardoux--Peng + numerics & BSDE \\[6pt]
+
+3 & 6 & Comparison analysis & Tradeoffs of MC methods & --- & Numerical \\[6pt]
+
+3 & 7 & Double default + independence & Bilateral CVA & Exponential r.v. & CVA \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% ============================================================
+\section{Problem Types and Their Go-To Tools}
+
+\begin{center}
+\begin{tabular}{p{4.5cm}p{5cm}p{4cm}}
+\toprule
+\textbf{Problem Type} & \textbf{Go-To Tool} & \textbf{PDE Type} \\
+\midrule
+American/Bermudan pricing & Snell envelope, LS, Duality & Variational inequality \\[3pt]
+Uncertain volatility & HJB, 2-BSDE & Fully nonlinear (BSB) \\[3pt]
+Portfolio optimization & HJB + Verification & Fully nonlinear \\[3pt]
+CVA / Default risk & 1-BSDE, Branching diffusions & Semilinear (KPP) \\[3pt]
+Uncertain mortality/lapse & HJB $\to$ 1-BSDE & Semilinear \\[3pt]
+Super-replication & Inf/Sup over ELMMs & Depends on model \\[3pt]
+Incomplete markets & Multiple ELMMs, bounds & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+\begin{center}
+\textit{--- End of Study Guide ---}
+\end{center}
+
+\end{document}
